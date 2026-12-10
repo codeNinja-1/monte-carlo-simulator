@@ -1,0 +1,24 @@
+{
+  "name": "monte-carlo-simulator",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/codeNinja-1/monte-carlo-simulator#readme",
+  "bugs": {
+    "url": "https://github.com/codeNinja-1/monte-carlo-simulator/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codeNinja-1/monte-carlo-simulator.git"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15"
+  }
+}
