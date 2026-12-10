@@ -1,7 +1,7 @@
 import { getTeams } from "./apis/match13/index.ts";
 import fs from "fs/promises";
 
-const year = 2025;
+const year = 2024;
 const offseason = false;
 const teams = await getTeams(year, offseason);
 
