@@ -34,7 +34,7 @@ const apiRoot = "https://actions.match13.com/v1/";
 const rateLimits = new RateLimits(
     new RateLimit(0, 60, 60),
     new RateLimit(1, 1000, 3600),
-    new RateLimit(2, 30000, 604800, 100)
+    new RateLimit(2, 30000, 604800, 1000)
 );
 
 /**
