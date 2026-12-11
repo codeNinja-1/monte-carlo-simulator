@@ -1,7 +1,7 @@
 use crate::{rankings::Rankings, team::TeamNumber};
 use std::collections::HashMap;
 
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Copy)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Copy, Serialize, Deserialize)]
 pub enum EventType {
     DistrictEvent,
     Regional,
@@ -10,7 +10,7 @@ pub enum EventType {
     Einstein
 }
 
-#[derive(Debug)]
+#[derive(Debug, Serialize, Deserialize)]
 pub struct EventData {
     pub name: String,
     pub teams: Vec<TeamNumber>,
