@@ -1,8 +1,11 @@
+
+use crate::alliance_selection::simulate_alliance_selection;
 use crate::quals_schedule::generate_quals_schedule;
 use crate::team::{TeamNumber, TeamData, TeamStats};
 use crate::event::{EventResults, EventData, EventType};
 use crate::rankings::Rankings;
 use crate::matches::simulate_quals_match;
+use crate::matches::simulate_double_elimination_bracket;
 use std::collections::HashMap;
 
 #[derive(Debug)]
@@ -64,6 +67,29 @@ impl SeasonSimulation {
             }
 
             rankings.calculate_rankings();
+
+            let alliances = simulate_alliance_selection(&rankings.rankings, &self.team_stats);
+
+        for (alliance_idx, alliance) in alliances.iter().enumerate() {
+            let alliance_number = (alliance_idx + 1) as u8;
+            for (pick_idx, &team) in alliance.iter().enumerate() {
+            event_results.pick_distribution.insert((team, pick_idx as u8), 1.0);
+            event_results.playoff_distribution.insert((team, alliance_number), 1.0);
+            }
+        }
+
+        let playoff_finishes = simulate_double_elimination_bracket(&alliances, &self.team_stats);
+            
+            for (alliance_idx, alliance) in alliances.iter().enumerate() {
+                let finish_rank = playoff_finishes.get(&alliance_idx).unwrap();
+                
+                for (pick_idx, &team) in alliance.iter().enumerate() {
+                    event_results.pick_distribution.insert((team, pick_idx as u8), 1.0);
+                    event_results.playoff_distribution.insert((team, *finish_rank), 1.0);
+                }
+            }
+            
+            event_results.set_rankings(rankings);
 
             event_results.set_rankings(rankings);
         } else {

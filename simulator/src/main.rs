@@ -1,11 +1,13 @@
 use crate::{event::EventData, season::SeasonSimulation, team::load_team_data};
 
+mod alliance_selection;
 mod event;
 mod matches;
 mod quals_schedule;
 mod rankings;
 mod season;
 mod team;
+
 
 fn main() {
     let mut season = SeasonSimulation::new(load_team_data().unwrap(), vec![
